@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chúc Mừng Giáng Sinh</title>
+<meta name="claude:search" content="Trang chúc mừng Giáng Sinh bằng tiếng Việt với tuyết rơi nhẹ phía sau. Người xem nhập tên rồi bấm nút để hiện lời chúc trên một tấm thẻ quà treo bằng sợi dây, và có thể đổi sang lời chúc khác. Giao diện đỏ, xanh thông và vàng, tiêu đề chữ viết tay, tự đổi sáng tối theo thiết bị. Còn gọi là thiệp Noel trực tuyến, Christmas card, Merry Christmas page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#eef4f8;--text:#16222b;--muted:#4f5f6b;--line:#b3c4d2;--field:#fff;
+  --red:#b3122a;--on-red:#fff;--green:#14583a;--gold:#8a5d00;--flake:#9bb7cf;
+  --paper:#dcbc8e;--ink:#2f1d10;--tag-red:#9b1427;--twine:#b07a1c;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1f17;--text:#f6efe2;--muted:#bdb7a5;--line:#2d4d3b;--field:#14301f;
+    --red:#ff7a6b;--on-red:#2a0c08;--green:#5fcf94;--gold:#f4c95d;--flake:#fff;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1f17;--text:#f6efe2;--muted:#bdb7a5;--line:#2d4d3b;--field:#14301f;
+  --red:#ff7a6b;--on-red:#2a0c08;--green:#5fcf94;--gold:#f4c95d;--flake:#fff;color-scheme:dark;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;display:flex;align-items:center;justify-content:center;
+  background-color:var(--bg);color:var(--text);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{position:relative;z-index:1;width:100%;max-width:520px;padding:40px 20px 48px;text-align:center}
+h1,.to{font-family:Pacifico,"Segoe Script","Brush Script MT",cursive;font-weight:400}
+h1{font-size:clamp(2.5rem,11vw,4.25rem);line-height:1.2;margin:0 0 .35em;color:var(--red)}
+
+/* Thẻ quà treo bằng dây */
+.tag-wrap{position:relative;width:min(100%,340px);margin:0 auto;padding-top:46px;
+  filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+.tag-wrap::after{content:"";position:absolute;left:50%;top:0;width:2px;height:66px;margin-left:-1px;background:var(--twine)}
+.tag{position:relative;padding:48px 26px 30px;background:var(--paper);color:var(--ink);
+  clip-path:polygon(34px 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%,0 34px)}
+.tag::before{content:"";position:absolute;left:50%;top:14px;width:12px;height:12px;margin-left:-6px;
+  border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.to{font-size:1.4rem;line-height:1.3;margin:0 0 .6em;color:var(--tag-red);overflow-wrap:anywhere}
+.wish{margin:0;font-size:1.1rem;line-height:1.7;min-height:6.8em;text-wrap:pretty}
+
+@keyframes drop{from{opacity:0;transform:translateY(-24px) rotate(-3deg)}}
+.tag-wrap{transform-origin:50% 0;animation:drop .6s ease-out}
+@media (prefers-reduced-motion:reduce){.tag-wrap{animation:none}}
+
+/* Điều khiển */
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+input,button{font:inherit;border-radius:999px;padding:.7em 1.2em}
+input{flex:1 1 170px;max-width:240px;min-width:0;border:1px solid var(--line);background:var(--field);color:var(--text)}
+input::placeholder{color:var(--muted)}
+button{border:0;background:var(--red);color:var(--on-red);font-weight:600;cursor:pointer}
+:is(input,button):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sign{margin:30px 0 0;color:var(--green);font-weight:600}
+
+/* Tuyết */
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:var(--flake);animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx,0),108vh)}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<main>
+  <h1>Chúc Mừng<br>Giáng Sinh</h1>
+  <div class="tag-wrap" id="tagwrap" hidden>
+    <section class="tag">
+      <p class="to" id="to">Gửi bạn thân mến,</p>
+      <p class="wish" id="wish" aria-live="polite">Chúc bạn một mùa Giáng Sinh ấm áp, bình yên và ngập tràn tiếng cười bên những người thân yêu.</p>
+    </section>
+  </div>
+  <div class="row">
+    <input id="name" type="text" maxlength="30" autocomplete="off" placeholder="Tên người nhận…" aria-label="Tên người nhận">
+    <button id="next" type="button">Nhận lời chúc</button>
+  </div>
+  <p class="sign">Merry Christmas &amp; Happy New Year 🎄</p>
+</main>
+<script>
+(function(){
+  var wishes=[
+    'Chúc bạn một mùa Giáng Sinh ấm áp, bình yên và ngập tràn tiếng cười bên những người thân yêu.',
+    'Mong ông già Noel mang đến cho bạn thật nhiều niềm vui, sức khỏe và những điều bất ngờ dễ thương.',
+    'Giáng Sinh này, chúc bạn có một trái tim an yên, một gia đình đủ đầy và một năm mới ngập tràn may mắn.',
+    'Chúc bạn một đêm Noel lung linh, có ly ca cao nóng, có ánh đèn vàng và có người thương ở bên.',
+    'Cảm ơn vì bạn đã luôn ở đó. Chúc bạn Giáng Sinh vui vẻ và mọi ước mơ đều thành hiện thực!'
+  ];
+  var cur=-1,
+      wish=document.getElementById('wish'),
+      name=document.getElementById('name'),
+      to=document.getElementById('to');
+
+  var btn=document.getElementById('next'),tagwrap=document.getElementById('tagwrap');
+  function show(){
+    var j;
+    do{j=Math.floor(Math.random()*wishes.length)}while(j===cur);
+    cur=j;
+    wish.textContent=wishes[j];
+    to.textContent='Gửi '+(name.value.trim()||'bạn')+' thân mến,';
+    tagwrap.hidden=false;
+    btn.textContent='Lời chúc khác';
+  }
+  btn.addEventListener('click',show);
+  name.addEventListener('keydown',function(e){if(e.key==='Enter')show()});
+
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var snow=document.getElementById('snow');
+  for(var k=0;k<45;k++){
+    var f=document.createElement('i'),s=3+Math.random()*5;
+    f.style.cssText='left:'+Math.random()*100+'%;width:'+s+'px;height:'+s+'px;opacity:'+(.35+Math.random()*.5)+
+      ';animation-duration:'+(8+Math.random()*10)+'s;animation-delay:-'+Math.random()*14+'s;--dx:'+(Math.random()*60-30)+'px';
+    snow.appendChild(f);
+  }
+})();
+</script>
+</body>
+</html>
