@@ -2,10 +2,16 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Chúc Mừng Giáng Sinh</title>
-<meta name="claude:search" content="Trang chúc mừng Giáng Sinh bằng tiếng Việt với tuyết rơi nhẹ phía sau. Người xem nhập tên rồi bấm nút để hiện lời chúc trên một tấm thẻ quà treo bằng sợi dây, và có thể đổi sang lời chúc khác. Giao diện đỏ, xanh thông và vàng, tiêu đề chữ viết tay, tự đổi sáng tối theo thiết bị. Còn gọi là thiệp Noel trực tuyến, Christmas card, Merry Christmas page.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&amp;display=swap">
+<title>Chúc Mừng Giáng Sinh</title>
+<meta name="description" content="Thiệp chúc mừng Giáng Sinh trực tuyến với hiệu ứng tuyết rơi và những lời chúc ấm áp.">
+<meta property="og:title" content="Chúc Mừng Giáng Sinh 🎄">
+<meta property="og:description" content="Nhập tên của bạn để nhận một tấm thiệp Giáng Sinh ấm áp!">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -13,7 +19,6 @@
   --red:#b3122a;--on-red:#fff;--green:#14583a;--gold:#8a5d00;--flake:#9bb7cf;
   --paper:#dcbc8e;--ink:#2f1d10;--tag-red:#9b1427;--twine:#b07a1c;
   color-scheme:light;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -26,26 +31,35 @@
   --red:#ff7a6b;--on-red:#2a0c08;--green:#5fcf94;--gold:#f4c95d;--flake:#fff;color-scheme:dark;
 }
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100%;display:flex;align-items:center;justify-content:center;
+body{
+  margin:0;min-height:100%;display:flex;align-items:center;justify-content:center;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
   background-color:var(--bg);color:var(--text);
-  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
 main{position:relative;z-index:1;width:100%;max-width:520px;padding:40px 20px 48px;text-align:center}
 h1,.to{font-family:Pacifico,"Segoe Script","Brush Script MT",cursive;font-weight:400}
 h1{font-size:clamp(2.5rem,11vw,4.25rem);line-height:1.2;margin:0 0 .35em;color:var(--red)}
 
 /* Thẻ quà treo bằng dây */
-.tag-wrap{position:relative;width:min(100%,340px);margin:0 auto;padding-top:46px;
-  filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+.tag-wrap{
+  position:relative;width:min(100%,340px);margin:0 auto;padding-top:46px;
+  filter:drop-shadow(0 10px 12px rgba(0,0,0,.25));
+  transform-origin:50% 0;animation:drop .6s ease-out;
+}
 .tag-wrap::after{content:"";position:absolute;left:50%;top:0;width:2px;height:66px;margin-left:-1px;background:var(--twine)}
-.tag{position:relative;padding:48px 26px 30px;background:var(--paper);color:var(--ink);
-  clip-path:polygon(34px 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%,0 34px)}
-.tag::before{content:"";position:absolute;left:50%;top:14px;width:12px;height:12px;margin-left:-6px;
-  border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.tag{
+  position:relative;padding:48px 26px 30px;background:var(--paper);color:var(--ink);
+  clip-path:polygon(34px 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%,0 34px);
+}
+.tag::before{
+  content:"";position:absolute;left:50%;top:14px;width:12px;height:12px;margin-left:-6px;
+  border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.4);
+}
 .to{font-size:1.4rem;line-height:1.3;margin:0 0 .6em;color:var(--tag-red);overflow-wrap:anywhere}
 .wish{margin:0;font-size:1.1rem;line-height:1.7;min-height:6.8em;text-wrap:pretty}
 
 @keyframes drop{from{opacity:0;transform:translateY(-24px) rotate(-3deg)}}
-.tag-wrap{transform-origin:50% 0;animation:drop .6s ease-out}
 @media (prefers-reduced-motion:reduce){.tag-wrap{animation:none}}
 
 /* Điều khiển */
@@ -91,9 +105,10 @@ button{border:0;background:var(--red);color:var(--on-red);font-weight:600;cursor
   var cur=-1,
       wish=document.getElementById('wish'),
       name=document.getElementById('name'),
-      to=document.getElementById('to');
+      to=document.getElementById('to'),
+      btn=document.getElementById('next'),
+      tagwrap=document.getElementById('tagwrap');
 
-  var btn=document.getElementById('next'),tagwrap=document.getElementById('tagwrap');
   function show(){
     var j;
     do{j=Math.floor(Math.random()*wishes.length)}while(j===cur);
